@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة عبدو باشا التعليمية</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle" title="نور/ضلمة">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <div class="container">
+
+        <!-- Intro/Hero View -->
+        <div id="intro-view" class="glass-panel"
+            style="text-align: center; margin-bottom: 2rem; animation: fadeIn 1s ease-out;">
+            <img src="img/logo.png" alt="شعار عبدو باشا" class="app-logo" style="width: 150px; height: 150px;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem; color: var(--primary-color);">منصة عبدو باشا</h1>
+            <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 2rem; color: var(--text-color);">
+                المنصة التعليمية الأولى بجمهورية مصر العربية.<br>
+                نتشرف بتقديم أحدث الوسائل التعليمية التفاعلية والمقررات الإلكترونية<br>
+                لضمان التفوق والنجاح الباهر لجميع طلابنا الأعزاء.
+            </p>
+            <button class="btn-main" onclick="scrollToLogin()"
+                style="background: var(--card-bg); border: 2px solid var(--primary-color); color: var(--primary-color);">
+                <i class="fas fa-arrow-down"></i> تسجيل الدخول
+            </button>
+        </div>
+
+        <!-- Login View -->
+        <div id="login-view" class="glass-panel hidden">
+            <div class="login-header" style="text-align: center; margin-bottom: 2rem;">
+                <img src="img/logo.png" alt="شعار عبدو باشا" class="app-logo">
+                <h1>عبدو باشا</h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">أقوى منصة تعليمية في مصر يا كبير</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" class="form-control" id="username" placeholder="اسم المستخدم" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" class="form-control" id="password" placeholder="كلمة المرور" required>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+                    <input type="checkbox" id="rememberMe" style="width: auto; margin: 0; cursor: pointer;">
+                    <label for="rememberMe" style="margin: 0; cursor: pointer; user-select: none;">خليك فاكرني (الإبقاء
+                        متصلاً)</label>
+                </div>
+                <button type="submit" class="btn-main"
+                    style="background: var(--card-bg); border: 2px solid var(--primary-color); color: var(--primary-color);">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل دخول
+                </button>
+            </form>
+            <div style="margin-top: 2rem; text-align: center; font-size: 0.9rem; opacity: 0.7;">
+                <p>Backend powered by C++</p>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="hidden">
+            <div id="dashboard-header" class="glass-panel"
+                style="max-width: 100%; margin-bottom: 2rem; text-align: center;">
+                <img src="img/logo.png" alt="شعار عبدو باشا" class="app-logo dashboard-logo">
+                <!-- Fixed typo in welcome message here -->
+                <h2 id="welcomeMsg" style="color: var(--primary-color); margin-bottom: 0.5rem; font-size: 2rem;">منور يا
+                    باشا</h2>
+                <p>شوف مصالحك وذاكر كويس</p>
+            </div>
+
+            <!-- Courses Selection View -->
+            <div id="courses-view">
+                <div class="section-title-frame">
+                    <h2>المقررات الدراسية</h2>
+                </div>
+                <div class="dashboard-grid">
+                    <!-- Course 1 -->
+                    <div class="card" onclick="openCourse('اللوحات التعليمية التفاعلية')">
+                        <i class="fas fa-chalkboard-teacher" style="color: #3b82f6;"></i>
+                        <h3>اللوحات التعليمية التفاعلية</h3>
+                        <p>شرح تفاعلي ومبسط</p>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="card" onclick="openCourse('جداول الكترونية')">
+                        <i class="fas fa-table" style="color: #10b981;"></i>
+                        <h3>جداول الكترونية</h3>
+                        <p>تنظيم وإدارة البيانات</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Content View (Hidden by default) -->
+            <!-- Course Content View (Hidden by default) -->
+            <div id="course-content-view" class="hidden">
+                <button class="btn-main"
+                    style="width: auto; margin-bottom: 1rem; background: var(--card-bg); border: 2px solid var(--primary-color); color: var(--primary-color);"
+                    onclick="backToCourses()">
+                    <i class="fas fa-arrow-right"></i> رجوع للمقررات
+                </button>
+
+                <div class="section-title-frame">
+                    <h2 id="currentCourseName"></h2>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Card 1 -->
+                    <div class="card" onclick="showAlert('لسه بدري على الجدول يا بطل', 'info')">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>الجدول</h3>
+                        <p>مواعيد الحصص</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <!-- Card 2 (Opens Exams View) -->
+                    <div class="card" onclick="openExams()">
+                        <i class="fas fa-file-signature"></i>
+                        <h3>الامتحانات</h3>
+                        <p>اختبر نفسك</p>
+                    </div>
+
+                    <!-- Card 3 (Grades - No Password) -->
+                    <div class="card" onclick="showAlert('عرض الدرجات (مفتوح الآن)', 'success')">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>الدرجات</h3>
+                        <p>شوف النتيجة</p>
+                    </div>
+
+                    <!-- Card 4 (Lectures - No Password) -->
+                    <div class="card" onclick="showAlert('عرض المحاضرات (مفتوح الآن)', 'success')">
+                        <i class="fas fa-video"></i>
+                        <h3>المحاضرات</h3>
+                        <p>شرح ومراجعات</p>
+                    </div>
+
+                    <!-- Card 5 (Sections) -->
+                    <div class="card" onclick="showAlert('السكاشن لسه بتتحضر يا هندسة', 'info')">
+                        <i class="fas fa-chalkboard"></i>
+                        <h3>السكاشن</h3>
+                        <p>تطبيقات ومسائل</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exams Selection View -->
+            <div id="exams-view" class="hidden">
+                <button class="btn-main"
+                    style="width: auto; margin-bottom: 1rem; background: var(--card-bg); border: 2px solid var(--primary-color); color: var(--primary-color);"
+                    onclick="backToCourseContent()">
+                    <i class="fas fa-arrow-right"></i> رجوع
+                </button>
+
+                <div class="section-title-frame">
+                    <h2>اختر المستوى</h2>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Exam Level 1: Beginner -->
+                    <div class="card" onclick="startExam('beginner')">
+                        <i class="fas fa-bicycle" style="color: #4ade80;"></i>
+                        <h3>مبتدئ</h3>
+                        <p>على الهادي يا زبادي</p>
+                    </div>
+
+                    <!-- Exam Level 2: Intermediate -->
+                    <div class="card" onclick="startExam('intermediate')">
+                        <i class="fas fa-motorcycle" style="color: #fbbf24;"></i>
+                        <h3>متوسط</h3>
+                        <p>شد حيلك يا وحش</p>
+                    </div>
+
+                    <!-- Exam Level 3: Hard -->
+                    <div class="card" onclick="startExam('hard')">
+                        <i class="fas fa-fighter-jet" style="color: #ef4444;"></i>
+                        <h3>صعب</h3>
+                        <p>يا قاتل يا مقتول</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Interface View -->
+            <div id="exam-interface-view" class="hidden glass-panel"
+                style="text-align: right; position: relative; max-width: 900px; margin: 0 auto; width: 95%;">
+                <!-- Audio Elements -->
+                <audio id="bahgat-sound" src="audio/بهجت.mp3"></audio>
+                <audio id="ramadan-sound" src="audio/رمضان.mp3"></audio>
+
+                <!-- Exam Header -->
+                <!-- Exam Header: Progress & Exit -->
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+
+                    <!-- Progress Section -->
+                    <div style="flex: 1;">
+                        <div
+                            style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                            <span>البداية</span>
+                            <span id="progress-text" style="color: var(--primary-color); font-weight: bold;"></span>
+                            <span>النهاية</span>
+                        </div>
+                        <div
+                            style="width: 100%; height: 12px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; position: relative;">
+                            <div id="progress-bar"
+                                style="height: 100%; background: linear-gradient(90deg, var(--primary-color), #3b82f6); width: 0%; border-radius: 10px; transition: width 0.5s ease-out; box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exit Button (In Flow) -->
+                    <div>
+                        <button type="button" id="exit-exam-btn" class="btn-main"
+                            style="width: auto; padding: 0.5rem 1rem; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #ef4444; font-size: 0.8rem; white-space: nowrap; cursor: pointer; position: relative; z-index: 9999;">
+                            خروج <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Question Text -->
+                <h3 id="question-text" style="font-size: 1.3rem; margin-bottom: 2rem; line-height: 1.6;"> ... </h3>
+
+                <!-- Options -->
+                <div id="options-container" class="dashboard-grid"
+                    style="grid-template-columns: 1fr; gap: 1rem; max-width: 80%; margin: 0 auto; width: 100%;">
+                    <!-- Options will be injected here -->
+                </div>
+
+                <!-- Explanation Box -->
+                <div id="explanation-box" class="hidden"
+                    style="margin-top: 2rem; padding: 1.5rem; background: rgba(255, 255, 255, 0.05); border-right: 4px solid var(--primary-color); border-radius: 8px; animation: fadeIn 0.5s;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;"> <i class="fas fa-lightbulb"></i>
+                        تفسير الإجابة:</h4>
+                    <p id="explanation-text" style="line-height: 1.6; color: var(--text-color);"> ... </p>
+                </div>
+
+                <!-- Navigation -->
+                <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                    <button id="prev-q-btn" class="btn-main"
+                        style="width: auto; background: var(--card-bg); border: 2px solid var(--primary-color); color: var(--primary-color); opacity: 0.5; pointer-events: none;"
+                        onclick="prevQuestion()">
+                        <i class="fas fa-arrow-right"></i> السابق
+                    </button>
+                    <button id="next-q-btn" class="btn-main"
+                        style="width: auto; background: var(--card-bg); border: 2px solid var(--primary-color); color: var(--primary-color);"
+                        onclick="nextQuestion()">
+                        التالي <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-main"
+                style="margin-top: 2rem; max-width: 200px; background: var(--card-bg); border: 2px solid var(--primary-color); color: var(--primary-color);"
+                onclick="logout()">
+                تسجيل خروج
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Scroll Top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Custom Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <i id="modalIcon" class="fas fa-info-circle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <h3 id="modalTitle" style="margin-bottom: 1rem;">عنوان الرسالة</h3>
+            <p id="modalText" style="margin-bottom: 1.5rem; color: var(--text-muted);">نص الرسالة</p>
+            <button class="btn-main" onclick="closeModal()"
+                style="background: var(--card-bg); border: 2px solid var(--primary-color); color: var(--primary-color);">تمام
+                يا ريس</button>
+        </div>
+    </div>
+
+    <!-- Confirm Exit Modal -->
+    <div class="modal-overlay" id="confirmExitOverlay" style="display: none;">
+        <div class="modal" style="border: 1px solid var(--primary-color);">
+            <i class="fas fa-question-circle" style="font-size: 3rem; margin-bottom: 1rem; color: #f59e0b;"></i>
+            <h3 style="margin-bottom: 1rem;">عايز تخرج بجد؟</h3>
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">لو خرجت دلوقتي كل الإجابات اللي حليتها هتضيع
+                عليك.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn-main" id="btn-confirm-exit" style="background: #ef4444; color: white; border: none;">
+                    أيوه خرجني
+                </button>
+                <button class="btn-main" id="btn-cancel-exit"
+                    style="background: var(--card-bg); border: 1px solid var(--text-muted); color: var(--text-muted);">
+                    خلينا نكمل
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="js/questions.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
